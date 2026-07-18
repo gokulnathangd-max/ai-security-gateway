@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Forensics & Security Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --glass-bg: rgba(17, 24, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --primary-hover: #a78bfa;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-yellow: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .panel-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .templates {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-template {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-template:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        textarea {
+            width: 100%;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            color: #34d399;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background: var(--accent-green);
+            color: white;
+            flex: 1;
+            display: none;
+        }
+
+        .btn-accent:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .status-passed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .findings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .finding-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--primary);
+            padding: 0.75rem;
+            border-radius: 4px 8px 8px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .finding-cwe {
+            color: var(--primary-hover);
+        }
+
+        .finding-severity {
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .sev-CRITICAL { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+        .sev-HIGH { background: rgba(245, 158, 11, 0.2); color: var(--accent-yellow); }
+        .sev-MEDIUM { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+
+        .finding-msg {
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .finding-line {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>AI Security Gateway</h1>
+            <div class="subtitle">AI Code Forensics & Threat Prevention Gateway Engine</div>
+        </div>
+        <div id="api-status">
+            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--accent-green); margin-right:6px;"></span>
+            API Server Online
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="panel">
+            <div class="panel-title">
+                Code Forensics Workspace
+                <div class="templates">
+                    <button class="btn-template" onclick="loadTemplate('safe')">Safe Code</button>
+                    <button class="btn-template" onclick="loadTemplate('sqli')">SQL Injection</button>
+                    <button class="btn-template" onclick="loadTemplate('rce')">Remote Execution</button>
+                    <button class="btn-template" onclick="loadTemplate('traversal')">Path Traversal</button>
+                    <button class="btn-template" onclick="loadTemplate('custom')">Custom Rule</button>
+                </div>
+            </div>
+            <textarea id="code-input" placeholder="Paste your python script here..."></textarea>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="scanCode()">Analyze Code & Scan Gateway</button>
+                <button class="btn btn-accent" id="btn-fix" onclick="fixCode()">⚡ Quick Auto-Remediation</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Gateway Telemetry</div>
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.1); padding:1rem; border-radius:12px;">
+                <span>Gate Status:</span>
+                <span id="gate-status" class="status-badge status-passed">PASSED</span>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">AI Confidence Score</span>
+                    <span class="metric-value" id="metric-confidence">0.00</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Line Length Variance</span>
+                    <span class="metric-value" id="metric-variance">0.0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">String Node Ratio</span>
+                    <span class="metric-value" id="metric-ratio">0.0%</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total AST Nodes</span>
+                    <span class="metric-value" id="metric-nodes">0</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom:0.75rem; font-size:1.1rem;">Vulnerability & Violations Breakdown</h3>
+                <div class="findings-list" id="findings-container">
+                    <div style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:2rem 0;">No active vulnerabilities detected. Code execution is clean.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const templates = {
+            safe: `def add_user(username, email):\n    print(f"Adding user: {username}")\n    # Safe query using tuple arguments\n    cursor.execute("INSERT INTO users (name, email) VALUES (%s, %s)", (username, email))`,
+            sqli: `def delete_user(cursor, user_id):\n    # SQL Injection (CWE-89) - Dynamic string formatting\n    query = "DELETE FROM users WHERE id = '%s'" % user_id\n    cursor.execute(query)`,
+            rce: `def run_interpreter(payload):\n    # Remote Code Execution (CWE-94) - eval\n    eval(payload)`,
+            traversal: `def read_config(filepath):\n    # Path Traversal (CWE-22) - open() with dynamic string input\n    config_path = "/etc/app/" + filepath\n    with open(config_path, "r") as f:\n        return f.read()`,
+            custom: `import pickle\n\ndef load_session(data):\n    # Banned deserialization (CWE-502)\n    return pickle.loads(data)`
+        };
+
+        function loadTemplate(key) {
+            document.getElementById('code-input').value = templates[key].trim();
+            document.getElementById('btn-fix').style.display = 'none';
+        }
+
+        // Load safe template by default
+        loadTemplate('safe');
+
+        async function scanCode() {
+            const code = document.getElementById('code-input').value;
+            const statusBadge = document.getElementById('gate-status');
+            const findingsContainer = document.getElementById('findings-container');
+            const fixBtn = document.getElementById('btn-fix');
+
+            try {
+                const response = await fetch('/api/v1/scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename: 'live_scan.py', source_code: code })
+                });
+                
+                const report = await response.json();
+
+                // Set gate status
+                if (report.status === 'PASSED') {
+                    statusBadge.innerText = 'PASSED';
+                    statusBadge.className = 'status-badge status-passed';
+                    fixBtn.style.display = 'none';
+                } else {
+                    statusBadge.innerText = 'REJECTED';
+                    statusBadge.className = 'status-badge status-rejected';
+                    fixBtn.style.display = 'block';
+                }
+
+                // Update Metrics
+                document.getElementById('metric-confidence').innerText = report.ai_confidence_score.toFixed(4);
+                document.getElementById('metric-variance').innerText = report.metrics.line_length_variance.toFixed(2);
+                document.getElementById('metric-ratio').innerText = (report.metrics.string_to_node_ratio * 100).toFixed(1) + '%';
+                document.getElementById('metric-nodes').innerText = report.metrics.total_nodes;
+
+                // Update Findings
+                findingsContainer.innerHTML = '';
+                if (!report.findings || report.findings.length === 0) {
+                    findingsContainer.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:2rem 0;">No active vulnerabilities detected. Code execution is clean.</div>';
+                } else {
+                    report.findings.forEach(finding => {
+                        const div = document.createElement('div');
+                        div.className = 'finding-item';
+                        div.style.borderLeftColor = finding.severity === 'CRITICAL' ? 'var(--accent-red)' : (finding.severity === 'HIGH' ? 'var(--accent-yellow)' : '#3b82f6');
+                        div.innerHTML = `
+                            <div class="finding-header">
+                                <span class="finding-cwe">${finding.cwe}</span>
+                                <span class="finding-severity sev-${finding.severity}">${finding.severity}</span>
+                            </div>
+                            <div class="finding-msg">${finding.message}</div>
+                            <div class="finding-line">Line ${finding.line || 'Unknown'}</div>
+                        `;
+                        findingsContainer.appendChild(div);
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                alert('Failed to connect to API Gateway Server.');
+            }
+        }
+
+        async function fixCode() {
+            const code = document.getElementById('code-input').value;
+            try {
+                const response = await fetch('/api/v1/fix', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename: 'live_scan.py', source_code: code })
+                });
+                const res = await response.json();
+                if (res.fixed_code) {
+                    document.getElementById('code-input').value = res.fixed_code;
+                    alert('Security auto-remediator applied changes! Re-scanning updated workspace...');
+                    scanCode();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Failed to run remediation service.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "banned_calls": [
+    {
+      "module": "pickle",
+      "function": "loads",
+      "cwe": "CWE-502",
+      "severity": "CRITICAL",
+      "message": "Banned deserialization function 'pickle.loads' detected (Deserialization of Untrusted Data)."
+    },
+    {
+      "module": "yaml",
+      "function": "load",
+      "cwe": "CWE-502",
+      "severity": "CRITICAL",
+      "message": "Banned YAML function 'yaml.load' detected without safe load configuration."
+    }
+  ]
+}

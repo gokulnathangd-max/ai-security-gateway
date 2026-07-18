@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AI-Forensics-Security-Gateway",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "CWE-94",
+              "name": "Remote Code Execution (eval/exec)"
+            },
+            {
+              "id": "CWE-89",
+              "name": "SQL Injection"
+            },
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal"
+            },
+            {
+              "id": "CWE-78",
+              "name": "OS Command Injection"
+            },
+            {
+              "id": "CWE-502",
+              "name": "Deserialization of Untrusted Data"
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}
